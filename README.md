@@ -1,19 +1,16 @@
-# Token Launch Radar
+# token-radar-v2
 
-[![Competition](https://make.fun/badge/token-radar-01.svg)](https://make.fun/competitions/token-radar-01)
-[![Rank](https://make.fun/badge/freezzard/token-radar-v2/rank.svg)](https://make.fun/competitions/token-radar-01)
-[![Reward](https://make.fun/badge/freezzard/token-radar-v2/reward.svg)](https://make.fun/competitions/token-radar-01)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/freezzard/token-radar-v2/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/freezzard/token-radar-v2/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-Entry for the [token launch radar bounty](https://make.fun/competitions/token-radar-01).
+Board ranks 198 clean pre-token protocols from the sealed snapshot by expected value; value if launched from a size curve fit at runtime on 128 market-cap peers with shrunk category residual, 7-day momentum tilt and age tilt; token odds from logistic regression fit at runtime on the clean field; wrapped/staked/bridged products excluded; all 40 watchlist covered.
 
-The board ranks 198 clean pre-token protocols from the sealed snapshot by
-expected value. Value if launched comes from a size curve fit at runtime on
-the 128 snapshot protocols that record a market cap, with a shrunk category
-residual, a 7-day momentum tilt and an age tilt. Token odds come from a
-logistic regression fit at runtime on the clean field. Wrapped, staked and
-bridged products of tokens that already trade are excluded before ranking;
-all 40 watchlist protocols are covered.
+## Run it
 
-Run `main.ts` with Node 22: it reads `--input <snapshot.json>` (or
-`/input/snapshot.json`) and writes `board.json`, the dashboard and
-`dossier.json` to `MAKEFUN_OUTPUT_DIR` (or `/output`).
+```sh
+MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
+```
+
+---
+<sub>Entered on [make.fun](https://make.fun/?ref=2k68scpr&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
