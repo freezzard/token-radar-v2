@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="standfirst">Pre-token protocols ranked by expected value: what a token could be worth if it launched, weighted by the odds it ever does. Every figure is fit at runtime from the sealed snapshot, never from a hardcoded list.</p>
+    </div>
+    <div class="masthead-figure">
+      <span class="figure-number" id="ranked-count">198</span>
+      <span class="figure-label">protocols ranked<br>by expected value</span>
+    </div>
+  </div>
+  <p class="integrity-strip" id="integrity-strip">Sealed snapshot 2026-11-14 · 758 accounted = 198 ranked + 144 excluded products + 416 token recorded · watchlist 40/40 · rechecked live 2026-12-12</p>
+</header>
+
+<section class="model-cards" aria-label="How the ranking is built">
+  <article class="model-card">
+    <h2>Value if launched</h2>
+    <p>Size curve log<sub>10</sub>(market cap) on log<sub>10</sub>(TVL), fit on the 128 snapshot protocols that record a market cap, then a shrunk category residual, a 7-day momentum tilt and an age tilt.</p>
+    <p class="card-stat">Leave-one-out median miss <strong>3.336&times;</strong>, Spearman <strong>0.411</strong> (size only: 3.399&times;, 0.405)</p>
+  </article>
+  <article class="model-card">
+    <h2>Odds a token comes</h2>
+    <p>Logistic regression on the clean field, pre-token against token-recorded, using size, 7-day momentum, age and chain breadth. Expected value is value-if-launched times these odds.</p>
+    <p class="card-stat">5-fold AUC <strong>0.705</strong>, Brier <strong>0.220</strong>; time-split AUC <strong>0.642</strong></p>
+  </article>
+  <article class="model-card">
+    <h2>Checked out of sample</h2>
+    <p>Trained on protocols listed by 2024, tested on those listed from 2025, the value model still beats the size-only baseline on both miss and rank correlation.</p>
+    <p class="card-stat">Time-split median miss <strong>3.048&times;</strong>, Spearman <strong>0.253</strong> (size only: 3.078&times;, 0.244)</p>
+  </article>
+  <article class="model-card">
+    <h2>Who is left out</h2>
+    <p>Wrapped, staked and bridged products of tokens that already trade, exchange-prefixed names and version suffixes are excluded before ranking. Records no token is a record, not a promise.</p>
+    <p class="card-stat"><strong>144</strong> excluded products, <strong>416</strong> token recorded, <strong>40/40</strong> watchlist covered</p>
+  </article>
+</section>
+
+<main id="view"></main>
+
+<footer class="colophon">
+  <p>Implied value is this radar's own claim from the sealed snapshot, not a forecast that a token will be issued. Farm plans state a budget and a cadence; size every position to what you can leave untouched for a month.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
